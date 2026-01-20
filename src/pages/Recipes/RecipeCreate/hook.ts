@@ -14,7 +14,16 @@ const useRecipeCreateLogic = () => {
     (state: RootState) => state.tempRecipe.tempRecipe ?? ""
   );
   console.log(aiResponse);
-  function parseAIRecipe(str: string) {
+  const emptyParsed = {
+    title: "",
+    ingredients: [] as { name: string }[],
+    instructions: [] as { step: string }[],
+    tips: "",
+  };
+
+  function parseAIRecipe(str?: string) {
+    if (!str || typeof str !== "string") return emptyParsed;
+
     const lines = str.split("\n").map((l) => l.trim());
     let title = "";
     const ingredients: { name: string }[] = [];
@@ -49,15 +58,10 @@ const useRecipeCreateLogic = () => {
       }
     }
 
-    return {
-      title,
-      ingredients,
-      instructions,
-      tips,
-    };
+    return { title, ingredients, instructions, tips };
   }
 
-  const parsedRecipe = parseAIRecipe(aiResponse.text);
+  const parsedRecipe = parseAIRecipe(aiResponse?.text);
   console.log(parsedRecipe);
 
   const {
